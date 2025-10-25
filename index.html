@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Recipe Collection 🍳</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>My Recipe Collection 🍳</h1>
+    <div class="top-bar">
+      <input id="searchInput" type="text" placeholder="Search recipes..." />
+      <button id="newBtn" class="btn primary">+ Add Recipe</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="recipesGrid" class="grid"></div>
+    <div id="emptyState" class="empty">
+      <p>No recipes yet! Click <b>+ Add Recipe</b> to start.</p>
+    </div>
+  </main>
+
+  <!-- Add/Edit Modal -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <button id="closeModal" class="close-btn">✕</button>
+      <h2>Add / Edit Recipe</h2>
+      <form id="recipeForm">
+        <input type="hidden" name="id" />
+        <label>Title</label>
+        <input name="title" type="text" required placeholder="Recipe name" />
+        <label>Category</label>
+        <select name="category" required>
+          <option>Breakfast</option>
+          <option>Lunch</option>
+          <option>Dinner</option>
+          <option>Dessert</option>
+          <option>Snack</option>
+        </select>
+        <label>Ingredients</label>
+        <textarea name="ingredients" required placeholder="One per line"></textarea>
+        <label>Instructions</label>
+        <textarea name="instructions" required placeholder="Step by step"></textarea>
+        <label>Notes</label>
+        <textarea name="notes" placeholder="Optional notes"></textarea>
+        <label>Image</label>
+        <input type="file" name="imageFile" accept="image/*" />
+        <div class="actions">
+          <button type="submit" class="btn primary">Save Recipe</button>
+          <button type="button" id="deleteBtn" class="btn danger">Delete</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- View Modal -->
+  <div id="viewModal" class="modal" aria-hidden="true">
+    <div class="modal-content view">
+      <button id="closeView" class="close-btn">✕</button>
+      <div id="viewBody"></div>
+    </div>
+  </div>
+
+  <script src="scripts.js"></script>
+</body>
+</html>
